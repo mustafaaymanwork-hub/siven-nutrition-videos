@@ -1,0 +1,22 @@
+<template>
+  <style>
+    @font-face { font-family: "Cairo"; src: url("assets/fonts/Cairo.ttf") format("truetype"); font-weight: 200 1000; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root .clip, #sl-shake { position: absolute; inset: 0; }
+    #sl-line { position: absolute; left: 0; top: 1150px; width: 1080px; text-align: center; direction: rtl; font-family: "Cairo"; font-weight: 1000; font-size: 108px; line-height: 1.1; color: #fff; white-space: nowrap; }
+    #sl-line em { font-style: normal; color: #ff2238; }
+  </style>
+  <div data-hf-id="hf-xzli" id="root" data-composition-id="slam" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-f8ei" id="sl-c" class="clip" data-start="0.75" data-duration="1.75">
+      <div data-hf-id="hf-ci4h" id="sl-shake"><div data-hf-id="hf-zoz4" id="sl-line"><em data-hf-id="hf-fh0n">جاهز</em> من أول سيت</div></div>
+    </div>
+  </div>
+  <script>
+    // local 0 = global 11.5; the tub's spin lands at local 0.8
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sl-line", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.out" }, 0.78);
+    tl.fromTo("#sl-shake", { x: 0 }, { keyframes: { x: [0, -14, 11, -7, 4, 0] }, duration: 0.3, ease: "none" }, 0.96);
+    tl.to("#sl-line", { scale: 0.94, opacity: 0, duration: 0.2, ease: "power2.in" }, 2.25);
+    window.__timelines["slam"] = tl;
+  </script>
+</template>

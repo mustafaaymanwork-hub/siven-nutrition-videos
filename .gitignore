@@ -1,0 +1,13 @@
+renders/
+*.mp4
+.thumbnails/
+.waveform-cache/
+.hyperframes/
+node_modules/
+.media/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.zip
+.claude/

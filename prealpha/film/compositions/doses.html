@@ -1,0 +1,81 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/Archivo.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; }
+    @font-face { font-family: "Cairo"; src: url("assets/fonts/Cairo.ttf") format("truetype"); font-weight: 200 1000; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root .clip, #sl-shake { position: absolute; inset: 0; }
+    #root .dose { position: absolute; width: 460px; transform-origin: 50% 50%; }
+    #root .num { font-family: "Archivo"; font-weight: 900; font-stretch: 105%; color: #fff; line-height: 0.82; white-space: nowrap; letter-spacing: -0.03em; }
+    #root .num b { font-weight: 900; font-size: 1em; }
+    #root .num i { font-style: normal; font-size: 0.42em; letter-spacing: 0; margin-inline-start: 6px; }
+    #root .ar { font-family: "Cairo"; font-weight: 900; color: #fff; font-size: 82px; line-height: 1.15; margin-top: 18px; direction: rtl; white-space: nowrap; }
+    #root .ben { font-family: "Cairo"; font-weight: 600; font-size: 46px; line-height: 1.2; color: rgba(255, 255, 255, 0.78); direction: rtl; white-space: nowrap; display: inline-flex; align-items: center; gap: 14px; }
+    #root .ben::before { content: ""; width: 44px; height: 6px; border-radius: 3px; background: var(--acc); }
+    #dz-1 { left: 70px; top: 640px; text-align: left; --acc: #ff2238; }
+    #dz-1 .num { font-size: 210px; }
+    #dz-2 { left: 550px; top: 640px; text-align: right; --acc: #3d8bff; }
+    #dz-2 .num { font-size: 250px; }
+    #dz-3 { left: 310px; top: 1010px; text-align: center; --acc: #ff2238; }
+    #dz-3 .num { font-size: 250px; }
+    #dz-3 .ben::before { background: linear-gradient(90deg, #ff2238, #3d8bff); }
+  </style>
+  <div data-hf-id="hf-pnah" id="root" data-composition-id="doses" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div data-hf-id="hf-pn88" id="dz-1c" class="clip" data-start="0.28" data-duration="10.42">
+      <div data-hf-id="hf-qrot" id="dz-1" class="dose">
+        <div data-hf-id="hf-gx64" class="num" id="dz-1n"><b data-hf-id="hf-s9qq">300</b><i data-hf-id="hf-1q3w">mg</i></div>
+        <div data-hf-id="hf-bcpd" class="ar" id="dz-1a">كافيين</div>
+        <div data-hf-id="hf-muak" class="ben" id="dz-1b">طاقة وتركيز</div>
+      </div>
+    </div>
+    <div data-hf-id="hf-uomn" id="dz-2c" class="clip" data-start="2.78" data-duration="7.92">
+      <div data-hf-id="hf-upsu" id="dz-2" class="dose">
+        <div data-hf-id="hf-pb8h" class="num" id="dz-2n"><b data-hf-id="hf-tiy1">6</b><i data-hf-id="hf-a281">g</i></div>
+        <div data-hf-id="hf-gqxh" class="ar" id="dz-2a">سيترولين</div>
+        <div data-hf-id="hf-2lz8" class="ben" id="dz-2b">بامب</div>
+      </div>
+    </div>
+    <div data-hf-id="hf-t8uh" id="dz-3c" class="clip" data-start="5.28" data-duration="5.42">
+      <div data-hf-id="hf-ynwv" id="dz-3" class="dose">
+        <div data-hf-id="hf-a46a" class="num" id="dz-3n"><b data-hf-id="hf-sc0y">3</b><i data-hf-id="hf-tvit">g</i></div>
+        <div data-hf-id="hf-i3df" class="ar" id="dz-3a">بيتا ألانين</div>
+        <div data-hf-id="hf-jvhi" class="ben" id="dz-3b">تحمّل لآخر سيت</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const GLOW = {
+      1: ["0 0 30px #fff, 0 0 80px #ff2238, 0 0 160px #ff2238", "0 0 0px #fff, 0 0 26px rgba(255,34,56,.55), 0 0 60px rgba(255,34,56,.25)"],
+      2: ["0 0 30px #fff, 0 0 80px #3d8bff, 0 0 160px #3d8bff", "0 0 0px #fff, 0 0 26px rgba(61,139,255,.55), 0 0 60px rgba(61,139,255,.25)"],
+      3: ["0 0 30px #fff, 0 0 80px #ff2238, 0 0 160px #3d8bff", "0 0 0px #fff, 0 0 26px rgba(255,34,56,.5), 0 0 60px rgba(61,139,255,.3)"],
+    };
+    // strike = the frame the bolt lands (local seconds; global = local + 3.3)
+    function burn(i, strike) {
+      const n = `#dz-${i}n`, a = `#dz-${i}a`, b = `#dz-${i}b`;
+      tl.fromTo(n, { scale: 1.32, textShadow: GLOW[i][0], color: "#ffffff" },
+        { scale: 1, duration: 0.42, ease: "expo.out" }, strike);
+      tl.fromTo(n, { textShadow: GLOW[i][0] }, { textShadow: GLOW[i][1], duration: 0.9, ease: "power2.out", immediateRender: false }, strike + 0.05);
+      tl.fromTo(a, { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.out" }, strike + 0.14);
+      tl.fromTo(b, { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power3.out" }, strike + 0.3);
+    }
+    burn(1, 0.3);
+    burn(2, 2.8);
+    burn(3, 5.3);
+
+    // each dose docks into a row up top as the tub moves on: [left px, top px] of the docked box
+    // centres of each dose block as laid out in the CSS above (they sit on the bolt targets in stage.js)
+    const CENTER = { 1: [300, 810], 2: [780, 826], 3: [540, 1196] };
+    function dock(i, at, x, y) {
+      const dx = x - CENTER[i][0], dy = y - CENTER[i][1];
+      tl.to(`#dz-${i}b`, { opacity: 0, duration: 0.18, ease: "power1.out" }, at);
+      tl.fromTo(`#dz-${i}`, { x: 0, y: 0, scale: 1 }, { x: dx, y: dy, scale: 0.4, duration: 0.5, ease: "expo.inOut", immediateRender: false }, at);
+    }
+    dock(1, 2.45, 200, 330);
+    dock(2, 4.95, 880, 330);
+    dock(3, 7.8, 540, 330);
+
+    // the docked row leaves with the spin into the flavours
+    tl.to(["#dz-1", "#dz-2", "#dz-3"], { yPercent: -60, opacity: 0, duration: 0.32, ease: "power3.in", stagger: 0.04 }, 10.2);
+    window.__timelines["doses"] = tl;
+  </script>
+</template>

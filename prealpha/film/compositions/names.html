@@ -1,0 +1,42 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/Archivo.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root .clip, #sl-shake { position: absolute; inset: 0; }
+    #root .name { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Archivo"; font-weight: 900; line-height: 0.86; white-space: nowrap; }
+    #root .name span { display: inline-block; }
+    #nm-title { top: 790px; font-size: 176px; letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 3px rgba(255, 255, 255, 0.9); font-stretch: 112%; }
+    #nm-blood { top: 820px; font-size: 280px; letter-spacing: -0.04em; font-stretch: 100%;
+      background: linear-gradient(180deg, #ff3b46 0%, #c30010 55%, #5a0006 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #nm-bina { top: 640px; font-size: 300px; letter-spacing: -0.04em; font-stretch: 100%;
+      background: linear-gradient(180deg, #ffe08a 0%, #f2a614 55%, #8a4b00 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #nm-colada { top: 935px; font-size: 236px; letter-spacing: -0.04em; font-stretch: 100%;
+      background: linear-gradient(180deg, #fff2c9 0%, #f6c24a 55%, #9a5a00 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  </style>
+  <div data-hf-id="hf-e7yk" id="root" data-composition-id="names" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div data-hf-id="hf-o711" id="nm-title-c" class="clip" data-start="2.2" data-duration="1.4">
+      <div data-hf-id="hf-3sj7" id="nm-title" class="name" data-layout-allow-occlusion><span data-hf-id="hf-g0yr">P</span><span data-hf-id="hf-f8cp">R</span><span data-hf-id="hf-l6y4">E</span><span data-hf-id="hf-k5wk">-</span><span data-hf-id="hf-ms68">A</span><span data-hf-id="hf-hm6v">L</span><span data-hf-id="hf-cq8z">P</span><span data-hf-id="hf-j7ez">H</span><span data-hf-id="hf-r7dk">A</span></div>
+    </div>
+    <div data-hf-id="hf-shjk" id="nm-blood-c" class="clip" data-start="14.15" data-duration="4.85">
+      <div data-hf-id="hf-dftk" id="nm-blood" class="name" data-layout-allow-overflow data-layout-allow-occlusion>BLOOD</div>
+    </div>
+    <div data-hf-id="hf-ilox" id="nm-bina-c" class="clip" data-start="19.0" data-duration="4.45">
+      <div data-hf-id="hf-w44v" id="nm-bina" class="name" data-layout-allow-occlusion>BINA</div>
+      <div data-hf-id="hf-wbw7" id="nm-colada" class="name" data-layout-allow-occlusion>COLADA</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // PRE-ALPHA: letters punch up as the tub powers on
+    tl.fromTo("#nm-title span", { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "expo.out", stagger: 0.035 }, 2.25);
+    tl.to("#nm-title", { scale: 1.18, opacity: 0, duration: 0.3, ease: "power3.in" }, 3.25);
+    // BLOOD: lands huge with the burst, then a slow creep
+    tl.fromTo("#nm-blood", { scale: 1.45, opacity: 0, filter: "blur(18px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 14.15);
+    tl.fromTo("#nm-blood", { scale: 1 }, { scale: 1.06, duration: 4.4, ease: "none", immediateRender: false }, 14.55);
+    // BINA / COLADA: revealed by the golden wipe
+    tl.fromTo("#nm-bina", { xPercent: -8 }, { xPercent: 2, duration: 4.4, ease: "none" }, 19.0);
+    tl.fromTo("#nm-colada", { xPercent: 8 }, { xPercent: -2, duration: 4.4, ease: "none" }, 19.0);
+    tl.to(["#nm-bina", "#nm-colada"], { opacity: 0, scale: 0.92, duration: 0.3, ease: "power2.in" }, 23.1);
+    window.__timelines["names"] = tl;
+  </script>
+</template>

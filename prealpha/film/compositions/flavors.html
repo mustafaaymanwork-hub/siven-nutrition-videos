@@ -1,0 +1,71 @@
+<template>
+  <style>
+    @font-face { font-family: "Cairo"; src: url("assets/fonts/Cairo.ttf") format("truetype"); font-weight: 200 1000; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root .clip { position: absolute; inset: 0; }
+    #root .fl { position: absolute; left: 0; top: 230px; width: 1080px; text-align: center; direction: rtl; font-family: "Cairo"; color: #fff; }
+    #root .fl small { display: block; font-size: 50px; font-weight: 600; line-height: 1.1; color: rgba(255, 255, 255, 0.75); }
+    #root .fl strong { display: block; font-size: 150px; font-weight: 1000; line-height: 1.15; white-space: nowrap; }
+    #fl-blood strong { text-shadow: 0 0 40px rgba(255, 34, 56, 0.55); }
+    #fl-bina strong { font-size: 136px; text-shadow: 0 0 40px rgba(255, 190, 40, 0.55); }
+    #fl-wipe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div data-hf-id="hf-mghk" id="root" data-composition-id="flavors" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-a1hy" id="fl-blood-c" class="clip" data-start="0.3" data-duration="4.8">
+      <div data-hf-studio-original-display="" data-hf-studio-original-box-sizing="" data-hf-studio-original-flex-shrink="" data-hf-studio-original-flex-grow="" data-hf-studio-original-flex-basis="" data-hf-studio-original-max-height="" data-hf-studio-original-max-width="" data-hf-studio-original-min-height="" data-hf-studio-original-min-width="" data-hf-studio-original-box-height="228" data-hf-studio-original-box-width="1080" data-hf-studio-original-height="" data-hf-studio-original-width="" data-hf-studio-box-size="true" data-hf-studio-original-inline-translate="" style="translate: 113.25px 31.04px; --hf-studio-width: 856px; --hf-studio-height: 181px; width: 856px; height: 181px; min-width: 0px; min-height: 0px; max-width: none; max-height: none; box-sizing: border-box" data-hf-id="hf-od29" id="fl-blood" class="fl"><small data-hf-id="hf-3hcf">بطعم</small><strong data-hf-id="hf-zwyn">watermelon</strong></div>
+    </div>
+    <div data-hf-id="hf-14rv" id="fl-bina-c" class="clip" data-start="5.25" data-duration="4.4">
+      <div data-hf-id="hf-kfab" id="fl-bina" class="fl"><small data-hf-id="hf-n3yw">ولا بطعم</small><strong data-hf-id="hf-3h7p">بينا كولادا</strong></div>
+    </div>
+    <!-- golden liquid wipe that hides the tub swap (global 18.8–19.3) -->
+    <svg data-hf-id="hf-dydz" id="fl-wipe-c" class="clip" data-start="4.85" data-duration="0.6" viewBox="0 0 1080 1920" data-layout-ignore="">
+      <defs data-hf-id="hf-mh0t">
+        <lineargradient data-hf-id="hf-u4nd" id="fl-gold" x1="0" y1="0" x2="0" y2="1">
+          <stop data-hf-id="hf-ocpk" offset="0" stop-color="#fff0b8" />
+          <stop data-hf-id="hf-nfll" offset="0.12" stop-color="#ffc83d" />
+          <stop data-hf-id="hf-iwkq" offset="0.6" stop-color="#e08a00" />
+          <stop data-hf-id="hf-xw0d" offset="1" stop-color="#8a4300" />
+        </lineargradient>
+      </defs>
+      <path data-hf-id="hf-al3g" id="fl-wave" d="" fill="url(#fl-gold)" />
+      <path data-hf-id="hf-a6sr" id="fl-wave-hi" d="" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="6" />
+    </svg>
+  </div>
+  <script>
+    // local 0 = global 13.9
+    const tl = gsap.timeline({ paused: true });
+    const reveal = (sel, at) => tl.fromTo(sel, { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power3.out" }, at);
+    reveal("#fl-blood small", 0.35);
+    reveal("#fl-blood strong", 0.45);
+    reveal("#fl-bina small", 5.3);
+    reveal("#fl-bina strong", 5.42);
+    tl.to("#fl-bina", { opacity: 0, duration: 0.25, ease: "power2.in" }, 9.3);
+
+    // wave: a band of liquid between a leading and a trailing wavy edge, both rising
+    const wave = { lead: 2050, trail: 2250, ph: 0 };
+    function edge(y, ph, amp, dir) {
+      let d = "";
+      for (let x = 0; x <= 1080; x += 30) {
+        const yy = y + Math.sin(x / 140 + ph) * amp + Math.sin(x / 61 - ph * 1.7) * amp * 0.35;
+        d += (x === 0 && dir === 1 ? "M" : "L") + x + " " + yy.toFixed(1) + " ";
+      }
+      return d;
+    }
+    function drawWave() {
+      const leadD = edge(wave.lead, wave.ph, 46, 1);
+      let trail = "";
+      for (let x = 1080; x >= 0; x -= 30) {
+        const yy = wave.trail + Math.sin(x / 120 - wave.ph) * 54 + Math.sin(x / 70 + wave.ph) * 18;
+        trail += "L" + x + " " + yy.toFixed(1) + " ";
+      }
+      document.querySelector("#fl-wave").setAttribute("d", leadD + trail + "Z");
+      document.querySelector("#fl-wave-hi").setAttribute("d", leadD);
+    }
+    // the leading edge covers the frame by global 19.0 (local 5.1, the tub swap); the trailing edge clears it by 19.3
+    tl.fromTo(wave, { lead: 2050 }, { lead: -260, duration: 0.24, ease: "power2.in", onUpdate: drawWave }, 4.86);
+    tl.fromTo(wave, { trail: 2250 }, { trail: -200, duration: 0.3, ease: "power2.out", onUpdate: drawWave }, 5.12);
+    tl.fromTo(wave, { ph: 0 }, { ph: 7, duration: 0.58, ease: "none", onUpdate: drawWave }, 4.86);
+    drawWave();
+    window.__timelines["flavors"] = tl;
+  </script>
+</template>

@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #050003; overflow: hidden; }
+    #root .glow { position: absolute; inset: 0; opacity: 0; }
+    #bg-red { background: radial-gradient(95% 52% at 50% 45%, rgba(175, 6, 22, 0.7) 0%, rgba(100, 0, 12, 0.42) 40%, rgba(40, 0, 5, 0.2) 70%, rgba(0, 0, 0, 0) 100%); }
+    #bg-blood { background: radial-gradient(105% 58% at 50% 50%, rgba(225, 14, 32, 0.9) 0%, rgba(140, 0, 16, 0.62) 40%, rgba(50, 0, 6, 0.3) 72%, rgba(0, 0, 0, 0) 100%); }
+    #bg-gold { background: radial-gradient(105% 58% at 50% 50%, rgba(250, 170, 30, 0.85) 0%, rgba(160, 80, 0, 0.55) 40%, rgba(60, 28, 0, 0.28) 72%, rgba(0, 0, 0, 0) 100%); }
+    #bg-end-l { background: radial-gradient(70% 40% at 28% 50%, rgba(200, 10, 28, 0.7) 0%, rgba(90, 0, 10, 0.3) 50%, rgba(0, 0, 0, 0) 100%); }
+    #bg-end-r { background: radial-gradient(70% 40% at 72% 50%, rgba(240, 160, 25, 0.65) 0%, rgba(110, 55, 0, 0.3) 50%, rgba(0, 0, 0, 0) 100%); }
+    #bg-spot { position: absolute; left: 0; top: -40px; width: 1080px; height: 1420px; opacity: 0; filter: blur(64px);
+      background: linear-gradient(180deg, rgba(255, 90, 100, 0.34) 0%, rgba(255, 40, 56, 0.14) 55%, rgba(255, 20, 40, 0) 100%);
+      clip-path: polygon(38% 0, 62% 0, 92% 100%, 8% 100%); }
+    #bg-vignette { position: absolute; inset: 0; background: radial-gradient(85% 60% at 50% 48%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.6) 100%); }
+  </style>
+  <div data-hf-id="hf-dzqo" id="root" data-composition-id="bg" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-m05e" id="bg-red" class="glow"></div>
+    <div data-hf-id="hf-spot" id="bg-spot"></div>
+    <div data-hf-id="hf-tfwr" id="bg-blood" class="glow"></div>
+    <div data-hf-id="hf-vmun" id="bg-gold" class="glow"></div>
+    <div data-hf-id="hf-zqb3" id="bg-end-l" class="glow"></div>
+    <div data-hf-id="hf-d0hd" id="bg-end-r" class="glow"></div>
+    <div data-hf-id="hf-s60r" id="bg-vignette"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // a top spotlight finds the tub, the crimson glow wakes behind it and breathes with each strike
+    tl.fromTo("#bg-spot", { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "power2.out" }, 0.35);
+    tl.to("#bg-spot", { opacity: 0, duration: 0.3, ease: "power2.in" }, 3.3);
+    tl.fromTo("#bg-red", { opacity: 0 }, { opacity: 0.55, duration: 2.0, ease: "power2.inOut" }, 0.8);
+    tl.to("#bg-red", { opacity: 0.9, duration: 0.25, ease: "power3.out" }, 2.92);
+    [3.6, 6.1, 8.6].forEach((s) => {
+      tl.fromTo("#bg-red", { opacity: 1 }, { opacity: 0.7, duration: 1.2, ease: "power2.out", immediateRender: false }, s);
+    });
+    tl.to("#bg-red", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 13.9);
+    // Blood world
+    tl.fromTo("#bg-blood", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power3.out" }, 14.15);
+    tl.to("#bg-blood", { opacity: 0, duration: 0.05 }, 19.0);
+    // Bina Colada world (switch hidden under the golden wipe)
+    tl.fromTo("#bg-gold", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 19.0);
+    tl.to("#bg-gold", { opacity: 0, duration: 0.7, ease: "power2.inOut" }, 23.4);
+    // end card: one light per tub
+    tl.fromTo("#bg-end-l", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 23.6);
+    tl.fromTo("#bg-end-r", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 23.6);
+    window.__timelines["bg"] = tl;
+  </script>
+</template>
